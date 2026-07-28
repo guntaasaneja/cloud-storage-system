@@ -1,0 +1,16 @@
+server:
+  port: ${SERVER_PORT:8082}
+
+spring:
+  application:
+    name: storage-node-2
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+
+storage:
+  node:
+    id: storage-node-2
+  data:
+    dir: ${STORAGE_DATA_DIR:./data}

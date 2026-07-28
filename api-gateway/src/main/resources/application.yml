@@ -1,0 +1,38 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      httpclient:
+        connect-timeout: 5000
+        response-timeout: 15s
+      routes:
+        - id: storage-download-route
+          uri: ${LOAD_BALANCER_URI:http://localhost:8084}
+          predicates:
+            - Path=/storage/download/**
+          filters:
+            - StripPrefix=1
+        - id: meta-route
+          uri: ${METADATA_SERVICE_URI:http://localhost:8083}
+          predicates:
+            - Path=/meta/**,/meta
+
+load-balancer:
+  uri: ${LOAD_BALANCER_URI:http://localhost:8084}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,gateway
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    org.springframework.cloud.gateway: INFO

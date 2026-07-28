@@ -1,0 +1,17 @@
+server:
+  port: ${SERVER_PORT:8084}
+
+spring:
+  application:
+    name: load-balancer
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+
+storage:
+  nodes: ${STORAGE_NODES:http://localhost:8081,http://localhost:8082}
+
+metadata:
+  service:
+    url: ${METADATA_SERVICE_URL:http://localhost:8083}

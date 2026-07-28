@@ -1,0 +1,13 @@
+target/
+*.class
+*.log
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Storage node persisted files (keep the folders, ignore uploaded content)
+storage-node-1/data/*
+!storage-node-1/data/.gitkeep
+storage-node-2/data/*
+!storage-node-2/data/.gitkeep
